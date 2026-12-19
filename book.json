@@ -1,0 +1,30 @@
+{
+  "slug": "saseiot-2023",
+  "title": "The Seventh International Conference on Safety and Security with IoT",
+  "subtitle": "SaSeIoT 2023",
+  "name": "The Seventh International Conference on Safety and Security with IoT: SaSeIoT 2023",
+  "year": 2024,
+  "isbn": "978-3-031-53027-2",
+  "ebook": "978-3-031-53028-9",
+  "doi": "10.1007/978-3-031-53028-9",
+  "publisher": "Springer",
+  "series": "",
+  "status": "Published",
+  "due": "",
+  "kind": "Proceedings",
+  "people": [
+    "Kim Phuc Tran",
+    "Shujun Li",
+    "Cédric Heuchenne",
+    "Thu Huong Truong"
+  ],
+  "role": "Editors",
+  "url": "https://link.springer.com/book/10.1007/978-3-031-53028-9",
+  "question": "How often will a sensor go silent for four seconds?",
+  "topic": "Sensor outages",
+  "description": "A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes.",
+  "study": "Raise persistence towards one. Why can a longer average burst coincide with fewer windows containing any burst?",
+  "lab_id": "08",
+  "repository": "https://github.com/kimphuctran/saseiot-2023",
+  "lab_url": "https://kimphuctran.github.io/saseiot-2023/"
+}
