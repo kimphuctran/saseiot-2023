@@ -83,6 +83,15 @@ nav .actions{gap:10px 16px}
 .rhead select{width:auto;text-overflow:ellipsis}
 @media(max-width:735px){nav .actions{width:100%;gap:8px 13px}#language{margin-left:auto}}
 @media(max-width:520px){.bar{grid-template-columns:1fr max-content;gap:6px 10px}.bar .track{grid-row:2;grid-column:1/-1}.bar .val{grid-column:2;grid-row:1}.rhead select{width:100%}.rhead select,.panel button{white-space:normal}}
+
+.aims{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;border-block:1px solid var(--line);margin:0 0 20px;padding:14px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.aims>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.aims dt{font-weight:700;color:var(--acc);margin-bottom:4px}
+.aims dd{margin:0}
+.aims details{background:none;border:0;box-shadow:none;padding:0;margin:6px 0 0;overflow:visible}
+.aims summary{font-size:14px;font-weight:600;color:var(--acc);padding:3px 0;cursor:pointer}
+.aims p{margin-top:5px}
+@media(max-width:800px){.aims{grid-template-columns:1fr;gap:10px;padding:12px 0;margin-bottom:14px}.aims>div+div{padding:0;border:0}.aims dt{margin:0 5px 0 0}.aims dt,.aims dd{display:inline}.aims details{margin-top:3px}}
 </style>
 </head>
 <body>
@@ -98,8 +107,14 @@ nav .actions{gap:10px 16px}
 </div></header>
 <main class="wrap">
 <p class="intro">A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes.</p>
+<dl class="aims">
+<div><dt>Learning objective</dt> <dd>Estimate the chance of a long gap in sensor readings when packet losses occur in bursts.</dd></div>
+<div><dt>First comparison</dt> <dd>Set packet loss to 0.05 and the outage threshold to 4 misses. Compare outage probability at 0% and 60% persistence.
+<details class="solution"><summary>Check your result</summary><p>Both links lose 6 packets on average in 120 seconds. The chance of at least one four-second gap rises from about 0.07% to 42.42%.</p></details></dd></div>
+<div><dt>Why it matters</dt> <dd>Two links can lose the same number of packets on average yet leave an operator without a fresh reading for very different lengths of time.</dd></div>
+</dl>
 <div class="grid"><aside><div class="panel"><div class="line"><h2>Experiment</h2><button id="reset">Reset</button></div><div id="inputs"></div></div>
-<div class="prompt"><div class="kicker">Try this</div><p>Raise persistence towards one. Why can a longer average burst coincide with fewer windows containing any burst?</p></div></aside>
+<div class="prompt"><div class="kicker">Try this</div><p>Compare the rows at 75%, 90% and 98% persistence. Why can longer bursts coincide with fewer two-minute windows containing an outage?</p></div></aside>
 <div>
 <section class="panel"><div class="line rhead"><div><div class="kicker">Synthetic data</div><h2 id="heading">Comparison</h2></div><select id="measure" aria-label="Measure"></select></div>
 <div id="pinned"></div><div id="bars"></div><p id="readout" role="status"></p><p id="notes"></p>
@@ -116,6 +131,14 @@ const slug='saseiot-2023', model={"axes":[["loss","Packet loss probability",[0.0
 
 // All translations are local so the saved HTML also works offline.
 const strings={
+  "Learning objective": ["Objectif pédagogique","Mục tiêu học tập","Leerdoel"],
+  "First comparison": ["Première comparaison","So sánh đầu tiên","Eerste vergelijking"],
+  "Why it matters": ["Enjeu pratique","Ý nghĩa thực tiễn","Waarom dit telt"],
+  "Check your result": ["Vérifier le résultat","Đối chiếu kết quả","Controleer je uitkomst"],
+  "Estimate the chance of a long gap in sensor readings when packet losses occur in bursts.": ["Estimer la probabilité d’une longue interruption des mesures lorsque les pertes de paquets surviennent en rafales.","Ước tính xác suất gián đoạn dữ liệu cảm biến kéo dài khi nhiều gói tin bị mất liên tiếp.","Schat de kans op een lang gat in de meetreeks wanneer pakketverlies in reeksen optreedt."],
+  "Set packet loss to 0.05 and the outage threshold to 4 misses. Compare outage probability at 0% and 60% persistence.": ["Fixez la probabilité de perte à 0,05 et le seuil à 4 pertes consécutives. Comparez les probabilités d’interruption à 0 % et 60 % de persistance.","Đặt xác suất mất gói bằng 0,05 và ngưỡng gián đoạn là 4 gói liên tiếp. So sánh xác suất gián đoạn khi độ duy trì trạng thái bằng 0% và 60%.","Kies een verlieskans van 0,05 en een uitvaldrempel van 4 gemiste pakketten op rij. Vergelijk de uitvalkans bij 0% en 60% persistentie."],
+  "Two links can lose the same number of packets on average yet leave an operator without a fresh reading for very different lengths of time.": ["Deux liaisons peuvent perdre autant de paquets en moyenne tout en laissant l’opérateur sans nouvelle mesure pendant des durées très différentes.","Hai đường truyền có thể mất trung bình cùng số gói, nhưng thời gian người vận hành phải chờ số đo mới lại rất khác nhau.","Twee verbindingen kunnen gemiddeld evenveel pakketten verliezen, terwijl een operator bij de ene veel langer op een nieuwe meting moet wachten."],
+  "Both links lose 6 packets on average in 120 seconds. The chance of at least one four-second gap rises from about 0.07% to 42.42%.": ["Les deux liaisons perdent en moyenne 6 paquets en 120 secondes. La probabilité d’au moins une interruption de quatre secondes passe d’environ 0,07 % à 42,42 %.","Cả hai đường truyền đều mất trung bình 6 gói trong 120 giây. Xác suất có ít nhất một lần gián đoạn từ bốn giây trở lên tăng từ khoảng 0,07% lên 42,42%.","Beide verbindingen verliezen gemiddeld 6 pakketten in 120 seconden. De kans op minstens één onderbreking van vier seconden stijgt van circa 0,07% naar 42,42%."],
   "Language": ["Langue","Ngôn ngữ","Taal"],
   "All books": ["Tous les livres","Tất cả sách","Alle boeken"],
   "Editor": ["Sous la direction de","Chủ biên","Redacteur"],
@@ -148,7 +171,7 @@ const strings={
   "Sensor outages": ["Interruptions des transmissions","Gián đoạn tín hiệu cảm biến","Uitval van sensorsignalen"],
   "How often will a sensor go silent for four seconds?": ["À quelle fréquence un capteur cesse-t-il d’émettre pendant quatre secondes ?","Cảm biến mất tín hiệu trong bốn giây với tần suất nào?","Hoe vaak valt het signaal van een sensor vier seconden weg?"],
   "A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes.": ["Un capteur transmet une mesure par seconde. Une liaison peut perdre le même nombre moyen de paquets par pertes isolées ou par longues rafales. Comparez le risque d’interruption sur deux minutes.","Cảm biến gửi dữ liệu mỗi giây một lần. Đường truyền có thể mất cùng một số gói tin trung bình, dù mất rải rác hay liên tiếp thành đợt dài. Hãy so sánh nguy cơ gián đoạn trong hai phút.","Een sensor verstuurt elke seconde een meting. Een verbinding kan gemiddeld evenveel pakketten verliezen bij losse verliezen als bij lange reeksen. Vergelijk het risico op een onderbreking binnen twee minuten."],
-  "Raise persistence towards one. Why can a longer average burst coincide with fewer windows containing any burst?": ["Rapprochez la persistance de 1. Comment des rafales de pertes plus longues en moyenne peuvent-elles coïncider avec une baisse du nombre de fenêtres comportant au moins une rafale ?","Tăng độ duy trì trạng thái lên gần 1. Vì sao thời lượng trung bình của mỗi đợt mất gói có thể tăng trong khi số khoảng quan sát có ít nhất một đợt lại giảm?","Verhoog de persistentie tot dicht bij 1. Hoe kunnen verliesreeksen gemiddeld langer duren terwijl minder tijdvensters ten minste één reeks bevatten?"],
+  "Compare the rows at 75%, 90% and 98% persistence. Why can longer bursts coincide with fewer two-minute windows containing an outage?": ["Comparez les lignes à 75 %, 90 % et 98 % de persistance. Pourquoi des rafales plus longues peuvent-elles s’accompagner d’une baisse du nombre de périodes de deux minutes avec interruption ?","So sánh các dòng có độ duy trì trạng thái 75%, 90% và 98%. Vì sao các đợt mất gói kéo dài hơn nhưng có ít khoảng hai phút xảy ra gián đoạn hơn?","Vergelijk de rijen met 75%, 90% en 98% persistentie. Hoe kunnen langere verliesreeksen samengaan met minder perioden van twee minuten met uitval?"],
   "Labels show persistence, the probability of copying the previous link state. Otherwise a fresh state is drawn at the selected loss rate. Each bar uses the same marginal loss probability over 120 transmissions.": ["Les libellés indiquent la persistance, soit la probabilité de conserver l’état précédent de la liaison. Sinon, un nouvel état est tiré selon le taux de perte choisi. Pour chaque barre, la probabilité marginale de perte est la même sur 120 transmissions.","Các nhãn biểu thị độ duy trì, tức xác suất giữ lại trạng thái đường truyền trước đó. Nếu không giữ lại, trạng thái mới được chọn ngẫu nhiên theo tỷ lệ mất gói đã đặt. Mỗi thanh dùng cùng xác suất mất gói biên trên 120 lần truyền.","De labels tonen de persistentie, de kans dat de verbinding haar vorige toestand behoudt. Anders wordt een nieuwe toestand getrokken op basis van de gekozen verlieskans. Elke balk gebruikt dezelfde marginale verlieskans over 120 verzendingen."],
   "Packet loss probability": ["Probabilité de perte d’un paquet","Xác suất mất gói tin","Kans op pakketverlies"],
   "Consecutive misses for outage": ["Pertes consécutives pour une interruption","Số lần mất gói liên tiếp để tính là gián đoạn","Opeenvolgende verliezen voor uitval"],

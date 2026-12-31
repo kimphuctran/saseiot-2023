@@ -23,7 +23,7 @@
   "question": "How often will a sensor go silent for four seconds?",
   "topic": "Sensor outages",
   "description": "A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes.",
-  "study": "Raise persistence towards one. Why can a longer average burst coincide with fewer windows containing any burst?",
+  "study": "Compare the rows at 75%, 90% and 98% persistence. Why can longer bursts coincide with fewer two-minute windows containing an outage?",
   "lab_id": "08",
   "repository": "https://github.com/kimphuctran/saseiot-2023",
   "lab_url": "https://kimphuctran.github.io/saseiot-2023/"
