@@ -32,6 +32,11 @@ Open `index.html` to use the experiment offline. Select **Pin comparison**, move
 
 To recompute all available settings and rebuild `index.html`, run `python tools/build.py` from the repository root. The build reads the [book record](book.json) and runs `lab.py` for each setting.
 
+## Project history
+
+My research and teaching in 2016–2023 raised questions about what a monitoring system can miss when sensor readings disappear. In 2026–2027 I prepared and shared this experiment to show how two links with the same average loss rate can leave very different gaps in the record.  
+— Kim Phuc Tran
+
 ## Book record
 
 Print ISBN 978-3-031-53027-2 · eBook ISBN 978-3-031-53028-9 · [DOI 10.1007/978-3-031-53028-9](https://doi.org/10.1007/978-3-031-53028-9)
