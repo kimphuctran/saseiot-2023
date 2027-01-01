@@ -31,7 +31,9 @@ h1{font:normal clamp(33px,3.55vw,52px)/1.07 Georgia,'Times New Roman',serif;lett
 .book a{display:block;font:normal 20px/1.25 Georgia,serif;margin:7px 0 9px}
 .book p{font-size:13px;color:#d4e5e9}
 .book .kicker{color:var(--gold);letter-spacing:1.1px}
-.intro{font-size:17px;color:#324d56;padding:20px 0 21px;max-width:970px}
+.intro{font-size:16px;color:#324d56;padding:16px 0;max-width:1060px}
+.intro strong{font-size:14px;color:var(--acc);margin-right:5px}
+.intro .purpose{color:var(--ink);font-weight:550}
 .grid{display:grid;grid-template-columns:325px minmax(0,1fr);align-items:start;gap:22px}
 .panel,details{border:1px solid var(--line);border-radius:11px;background:#fff}
 .panel{padding:21px 23px}
@@ -106,7 +108,7 @@ nav .actions{gap:10px 16px}
 <div class="book"><div class="kicker">@@PUB@@ · @@DATE@@</div><a lang="en" href="@@URL@@">@@NAME@@ ↗</a><p>@@CREDIT@@</p></div></div>
 </div></header>
 <main class="wrap">
-<p class="intro">@@DESC@@</p>
+<p class="intro"><strong>Purpose</strong> <span class="purpose">Assess whether a link can keep sensor readings up to date.</span> @@DESC@@</p>
 <dl class="aims">
 <div><dt>Learning objective</dt> <dd>Estimate the chance of a long gap in sensor readings when packet losses occur in bursts.</dd></div>
 <div><dt>First comparison</dt> <dd>Set packet loss to 0.05 and the outage threshold to 4 misses. Compare outage probability at 0% and 60% persistence.
@@ -131,6 +133,8 @@ const slug='@@SLUG@@', model=@@DATA@@;
 
 // All translations are local so the saved HTML also works offline.
 const strings={
+  "Purpose": ["But de l’expérience","Mục đích","Doel van de proef"],
+  "Assess whether a link can keep sensor readings up to date.": ["Évaluer si la liaison permet de disposer de mesures récentes.","Đánh giá khả năng truyền số đo mới kịp thời của đường truyền cảm biến.","Beoordeel of de verbinding tijdig nieuwe sensormetingen doorgeeft."],
   "Learning objective": ["Objectif pédagogique","Mục tiêu học tập","Leerdoel"],
   "First comparison": ["Première comparaison","So sánh đầu tiên","Eerste vergelijking"],
   "Why it matters": ["Enjeu pratique","Ý nghĩa thực tiễn","Waarom dit telt"],
